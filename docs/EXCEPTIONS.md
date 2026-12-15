@@ -1,0 +1,10 @@
+# Browser CI deferral — beta-only scope
+
+- **Reference:** BETA-BROWSER-001; SFW Sections 6, 7, 13, 14 and UI-004/005/008/009/010/012/013/014/015.
+- **Requester / authority:** Project owner requested on 2026-12-14: implement through v0.9.0-beta, intentionally disable Playwright CI because browser testing is unavailable in chat, deliver ZIP. This is scoped authorisation to deliver an unverified source beta, not adoption of a general SFW waiver or release approval.
+- **Scope:** `.github/workflows/playwright.yml.disabled` and `.github/workflows/pages-release.yml.disabled` are inactive. `ci.yml` remains non-browser, blocking checks preserved. Browser tests are retained; no required browser result labelled PASS.
+- **Evidence:** System Chromium 144 launched through Playwright 1.57.0, but the local page navigation was blocked by `net::ERR_BLOCKED_BY_ADMINISTRATOR`. All 10 attempted tests stopped at setup. Firefox/WebKit binaries were unavailable. No attempt made to bypass the administrator restriction. Final browser suite includes additional optional axe scenario, not run.
+- **Risk:** Unknown rendering, clipboard/download behaviour, actual CSP enforcement, accessibility, browser compatibility and storage interactions; risk is material for Profile B/T2.
+- **Compensating controls:** Unit/integration/static checks, targeted threat regression tests and exact public artifact validation; source-only ZIP, no public deployment. Production readiness remains false.
+- **Proposed review/expiry:** Earlier of start of v1.0.0-rc.1 or 2027-01-14 (owner must confirm this proposed date and tracking issue). If still unresolved, continue to block production; do not treat this record as a self-approved policy exception.
+- **Restoration:** Verify repository and actual toolchain, audit/pin test dependencies and axe, restore automatic browser matrix, run Chromium/Firefox/WebKit plus manual checks, record actual evidence and resolve findings. Owner must separately approve any permissible time-bounded policy exception and production release. No exceptions inherited from other projects.

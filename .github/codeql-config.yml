@@ -1,0 +1,6 @@
+name: Unicode Inspector security analysis
+paths:
+  - public/assets/js
+  - scripts
+queries:
+  - uses: security-extended

@@ -1,0 +1,3 @@
+# Contributing
+
+Use synthetic test data and small reviewable changes. Read `AGENTS.md`, the architecture, security policy and SFW reference before editing. Update test coverage, docs and changelog alongside changes. Run `npm run check` and `npm run build && npm run verify:artifact`. Do not turn off required gates or downgrade assertions to obtain green CI. The beta browser CI scope is specific to this source archive, not a general policy exception. Public deployment and policy exceptions require recorded owner review. Never include actual secrets or private text in reports, issues, fixtures or screenshots.

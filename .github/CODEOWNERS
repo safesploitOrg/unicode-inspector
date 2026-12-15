@@ -1,0 +1,3 @@
+# Set the authorised maintainer or team before enforcing CODEOWNERS reviews.
+# Proposed owner paths: .github/, scripts/, docs/engineering/, data/upstream/.
+# No unverified account/team is assigned here.

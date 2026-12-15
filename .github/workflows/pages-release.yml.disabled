@@ -1,0 +1,152 @@
+# INTENTIONALLY DISABLED. Future owner-reviewed release workflow, not a beta deployment.
+name: Gated Pages release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_oid:
+        description: Exact reviewed main commit OID (full, canonical)
+        required: true
+        type: string
+      approval_reference:
+        description: Recorded human review reference
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pages-release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  quality:
+    name: Quality and non-browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Verify checkout identity
+        run: python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$GITHUB_SHA"
+      - name: Install exact empty npm dependency tree
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Static checks and non-browser tests
+        run: npm run check
+      - name: Audit npm dependency boundary
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package-lock.json")); if (Object.keys(p.packages).length!==1) throw Error("New dependencies require review and audit");'
+  secrets:
+    name: Secret scanning
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify checkout identity
+        run: python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$GITHUB_SHA"
+      - name: Gitleaks (verified binary; fail on finding or scanner error)
+        run: bash scripts/ci-gitleaks.sh
+  codeql:
+    name: CodeQL blocking SAST
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify checkout identity
+        run: python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$GITHUB_SHA"
+      - uses: github/codeql-action/init@5595ccaf912efad79be6eef63a5619ff05969be3 # v4.37.6
+        with:
+          languages: javascript-typescript, python
+          build-mode: none
+          config-file: .github/codeql-config.yml
+      - uses: github/codeql-action/analyze@5595ccaf912efad79be6eef63a5619ff05969be3 # v4.37.6
+        with:
+          output: codeql-results
+          upload: never
+          upload-database: false
+      - name: Enforce findings policy (not report-only)
+        run: python3 scripts/sarif_gate.py codeql-results
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      BROWSER_ENGINE: ${{ matrix.engine }}
+      REQUIRE_AXE: '1'
+      AXE_SCRIPT: .ci-tools/axe.min.js
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify checkout identity
+        run: python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$GITHUB_SHA"
+      - name: Install audited browser-only tooling in isolation
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --requirement requirements-browser.txt
+          .venv/bin/python -m playwright install --with-deps "$BROWSER_ENGINE"
+      - name: Browser suite
+        run: .venv/bin/python -m unittest discover -s tests/browser -p 'test_*.py' -v
+  package:
+    name: Gate and upload exact validated Pages artefact
+    needs: [quality, secrets, codeql, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EXPECTED_OID: ${{ inputs.expected_oid }}
+      APPROVAL_REFERENCE: ${{ inputs.approval_reference }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Enforce release boundary
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/main
+          test "${GITHUB_REPOSITORY,,}" = safesploitorg/unicode-inspector
+          test "$EXPECTED_OID" = "$GITHUB_SHA"
+          test -n "$APPROVAL_REFERENCE"
+          remote_record="$(git ls-remote --exit-code https://github.com/safesploitOrg/unicode-inspector.git refs/heads/main)"
+          test "$remote_record" = "$EXPECTED_OID"$'\trefs/heads/main'
+          python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$EXPECTED_OID"
+          # Beta cannot be promoted; require a separately reviewed release state.
+          python3 -c 'import json; from pathlib import Path; p=json.loads(Path("package.json").read_text()); s=json.loads(Path("docs/release-readiness.json").read_text()); assert "-" not in p["version"] and s["productionReady"] is True and s["browserVerified"] is True and s["ownerApprovalRecorded"] is True, "Production readiness not established"'
+      - name: Build and verify
+        run: |
+          python3 scripts/package_public.py
+          python3 scripts/package_public.py --verify
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: dist/site
+  deploy:
+    name: Human-approved production Pages deployment
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Recheck protected main freshness after human environment review
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "${GITHUB_REPOSITORY,,}" = safesploitorg/unicode-inspector
+          remote_record="$(git ls-remote --exit-code https://github.com/safesploitOrg/unicode-inspector.git refs/heads/main)"
+          test "$remote_record" = "$GITHUB_SHA"$'\trefs/heads/main'
+      - name: Deploy only the Pages artefact from this validated run
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

@@ -1,0 +1,21 @@
+{
+  "name": "unicode-inspector",
+  "version": "0.9.0-beta",
+  "private": true,
+  "description": "Client-side Unicode inspection and controlled sanitisation",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 scripts/serve.py",
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js tests/security/*.test.js",
+    "check": "python3 scripts/check_project.py && python3 scripts/generate_unicode.py --check && npm test && npm run test:tools",
+    "test:browser": "python3 -m unittest discover -s tests/browser -p 'test_*.py' -v",
+    "test:security": "node --test tests/security/*.test.js",
+    "build": "python3 scripts/package_public.py",
+    "verify:artifact": "python3 scripts/package_public.py --verify",
+    "test:tools": "python3 -m unittest discover -s tests/integration -p 'test_*.py' -v"
+  }
+}

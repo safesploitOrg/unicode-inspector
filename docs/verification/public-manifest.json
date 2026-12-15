@@ -1,0 +1,27 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "LICENSE-UNICODE.txt": "bfb121a2aaa8fa3d77f3429ae2aaed879cc53cacad6fbe42a2513043b80fcb9a",
+    "LICENSE.txt": "7f1fbca24e197843a040ea44eb016179773af42b14aecb110a152e2a44ab485d",
+    "assets/css/styles.css": "7ef9e72602e8c9b32feceb3460e063bcbc16cbb5dc585cf2f7bd5d0f02698016",
+    "assets/css/tokens.css": "6df576d4f0b037c989642696c34657cca251f4a91c43fa82ba424eca3fa75a80",
+    "assets/js/app.js": "5374f8074c5dc6be21d948cb2df12d76e3c0ca10c06ff86a03ced3bfa676bf44",
+    "assets/js/branding.js": "fb2a7a7f5eee21fd4f231f659720c259aa623aed778656aa0a0f416eb102d765",
+    "assets/js/clipboard.js": "55b62c34328de96a8a7f378ec0784a280a19a03fe2b921e2442f2503c486728c",
+    "assets/js/config.js": "b549a37ccca231ba2fea69760f5c6bb576d9fdace6823c55aa2124ff621fbb28",
+    "assets/js/files.js": "c96fa2d49c517d64388bc8e1436daa28576bb581ce30fbda6ce4d9f8105f22dd",
+    "assets/js/init-theme.js": "83b4d43362c3c5517d6e014bf25e453a3c2e5aeeb8ff79b024497a7a1b1674f3",
+    "assets/js/inspector.js": "ffb97eba01265ddffed57f520e42606d48ef47054c77cc8695b8fd05a8ecc2fa",
+    "assets/js/preferences.js": "69e80c9223d2c3a7449f477a2b155f0f19b97bf00953513bc38f5edf9ea3448c",
+    "assets/js/privacy.js": "67798f2e22249db8cf22a4d2fcd47f13e74da5a6fab4ea8d00be37c33ea6b42a",
+    "assets/js/renderer.js": "89671730eaea20d2247775534e89ee18deba3d2aabb66eb138bf8df6bffc31d0",
+    "assets/js/report.js": "30b17da819128a2fff17b7c70bd65d9f0f792e481a9f0384fad77e2d4a1f70e3",
+    "assets/js/sanitizer.js": "2c5b72631682a6531aa974485ea48ff5c14b853a0d2f5b87056cc86ae83009f4",
+    "assets/js/state.js": "aa727e2e80e6c8fee0a561d5887cab5b2fbd1f3365d6840ab75e6d46e3c884de",
+    "assets/js/unicode-data.js": "032df4435062200b545b34eec3b68084329d71e00b62909dfdbab1969517530a",
+    "assets/js/unicode.js": "f54b7c32eca07338d10cad40b5fe50c690b5f21354f656b96456c76b61410085",
+    "favicon.svg": "c5d6369683ed82397c25bc817b391d2dc6422dceaeedcf2717c168157b86e2f9",
+    "index.html": "bf080d3c5d680368028112bec5d8a3264f318533e2b43482e409683c4ab4f075",
+    "privacy.html": "63e00593a3150c51f0460b13d8514b15044318e0b8458c7abad2fe053f2b1db2"
+  }
+}

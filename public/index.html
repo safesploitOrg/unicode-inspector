@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB" data-theme="system" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Inspect invisible Unicode characters and selectively sanitise text in your browser.">
+  <title>Unicode Inspector | safesploitOrg</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/init-theme.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand"><img src="favicon.svg" alt="" width="44" height="44"><div><h1>Unicode Inspector</h1><p>Inspect the invisible. Preserve what matters.</p></div></div>
+      <div class="preferences">
+        <label for="theme">Appearance<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label for="density">Density<select id="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+        <button type="button" id="reset-preferences" class="quiet">Reset preferences</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="intro-strip"><div><strong>Local text processing</strong><p>Inspect targeted invisible characters, controls and unusual spacing. No text upload or inspection history.</p></div><a href="privacy.html">Privacy &amp; scope</a></div>
+      <noscript><p class="error-box">JavaScript is required to inspect text. No inspection or transformation is available while JavaScript is disabled.</p></noscript>
+      <div class="workspace">
+        <section class="panel editor-panel" aria-labelledby="original-heading">
+          <div class="section-bar"><h2 id="original-heading"><label for="original">Original text</label></h2><div class="actions"><button id="example" type="button">Example</button><button id="clear" type="button" class="quiet">Clear</button></div></div>
+          <p class="help" id="input-help">Paste text or open a local UTF-8 file. Maximum 100,000 UTF-16 code units. Text is not altered automatically.</p>
+          <textarea id="original" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="input-help input-count input-error" placeholder="Paste or type text here..."></textarea>
+          <div class="editor-meta"><span id="input-count" class="muted">0 / 100,000 code units</span><span id="input-origin" class="muted"></span></div>
+          <p id="input-error" class="error-line" aria-live="polite"></p>
+          <div class="actions editor-actions"><input type="file" id="file-input" accept="text/*,.txt,.log,.json,.yaml,.yml,.csv,.md,.sh,.ps1,.conf,.ini,.xml" class="file-input" aria-label="Import a local UTF-8 text file"><label for="file-input" class="button file-button">Open file</label><button id="inspect" type="button" class="primary" disabled>Inspect text</button></div>
+        </section>
+        <section class="panel editor-panel" aria-labelledby="output-heading">
+          <div class="section-bar"><h2 id="output-heading"><label for="output">Sanitised preview</label></h2><div class="actions"><button id="copy" type="button" disabled>Copy output</button></div></div>
+          <p class="help" id="output-help">Read-only. Select rules or individual findings to preview modifications. The original remains unchanged.</p>
+          <textarea id="output" rows="8" spellcheck="false" readonly aria-describedby="output-help output-summary" placeholder="Inspect your text to preview the output..."></textarea>
+          <div class="editor-meta"><span id="output-summary" class="muted">Awaiting inspection</span></div>
+          <p id="output-note" class="error-line"></p>
+          <div class="actions editor-actions"><button id="save-text" type="button" disabled>Save text</button><button id="save-report" type="button" disabled>Export JSON report</button></div>
+        </section>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Enter text or load the example to begin.</p>
+      <section class="metrics" aria-label="Inspection summary">
+        <div class="metric"><span>Code points</span><strong id="metric-points">&mdash;</strong><small id="metric-units">Awaiting input</small></div>
+        <div class="metric"><span>Findings</span><strong id="metric-findings">&mdash;</strong><small>Targeted categories</small></div>
+        <div class="metric"><span>Bidi controls</span><strong id="metric-bidi">&mdash;</strong><small>Review context</small></div>
+        <div class="metric"><span>Changes</span><strong id="metric-changes">&mdash;</strong><small id="metric-action">Explicit selection</small></div>
+      </section>
+      <div class="detail-grid">
+        <section class="panel" aria-labelledby="reveal-heading">
+          <div class="section-bar"><h2 id="reveal-heading" tabindex="-1">Revealed text</h2><span class="muted" id="reveal-range">No inspection</span></div>
+          <p class="help">Outlined markers represent targeted code points. Selected modifications have a separate marker label.</p>
+          <div class="reveal-legend"><span class="marker">U+200B</span> Preserve <span class="marker modified">U+200B REMOVE</span> Modify</div>
+          <div id="revealed" class="revealed" aria-label="Revealed original text">Inspect text to reveal targeted characters.</div>
+          <div class="pager" aria-label="Revealed text pages"><button id="reveal-prev" type="button" disabled>Previous</button><span id="reveal-page">1 / 1</span><button id="reveal-next" type="button" disabled>Next</button></div>
+        </section>
+        <section class="panel rules-panel" aria-labelledby="rules-heading">
+          <div class="section-bar"><h2 id="rules-heading">Sanitisation rules</h2><button id="reset-rules" type="button" class="quiet" disabled>Reset rules</button></div>
+          <p class="help">Opt in to each change. Some invisible characters have legitimate linguistic or formatting uses.</p>
+          <fieldset id="rules" class="rules"><legend class="sr-only">Select categories to modify</legend></fieldset>
+          <details id="advanced"><summary>Advanced transformations</summary><fieldset id="advanced-rules" class="rules"><legend class="sr-only">Select advanced categories to modify</legend></fieldset><p class="help">Joiners, variation selectors and line separators can change language, emoji or paragraph meaning. Review changes carefully.</p></details>
+          <div class="rule-footer"><span id="rule-summary" class="muted">No rules selected</span><button id="reset-overrides" type="button" class="quiet" disabled>Reset individual choices</button></div>
+        </section>
+      </div>
+      <section class="panel findings-panel" aria-labelledby="findings-heading">
+        <div class="section-bar"><div><h2 id="findings-heading">Inspection findings</h2><p class="help" id="finding-summary">Inspect text to see results.</p></div><label for="filter" class="filter-label">Filter<select id="filter" disabled><option value="all">All findings</option><option value="changed">Selected changes</option></select></label></div>
+        <div class="table-scroll" role="region" aria-label="Inspection findings table" tabindex="0">
+          <table><caption class="sr-only">Targeted Unicode findings and individual modification choices</caption><thead><tr><th scope="col">Line:column</th><th scope="col">Index / offset</th><th scope="col">Code point</th><th scope="col">Name / category</th><th scope="col">Action</th><th scope="col">Locate</th></tr></thead><tbody id="findings"><tr><td colspan="6" class="muted">No inspection yet.</td></tr></tbody></table>
+        </div>
+        <div class="pager" aria-label="Findings pages"><button id="findings-prev" type="button" disabled>Previous</button><span id="findings-page">1 / 1</span><button id="findings-next" type="button" disabled>Next</button></div>
+        <p class="help">Line and column are one-based code-point positions. Index and UTF-16 offset are zero-based. Findings are not proof of malicious content or AI authorship.</p>
+      </section>
+      <details class="panel reference"><summary>Inspection scope and reference</summary><div class="reference-content"><p>Uses bundled Unicode Character Database <strong id="unicode-version">16.0.0</strong> reference data for targeted control, formatting, spacing, joiner, variation-selector, surrogate and noncharacter detection. Ordinary spaces, tabs, CR/LF, normal multilingual text and emoji are preserved by default.</p><p>Does not detect statistical AI watermarks, reliably determine text authorship, perform complete confusable detection or guarantee text is safe. Unicode normalisation and confusables are future features.</p><p>The browser text editor normalises typed/pasted line endings to LF. File imports preserve original UTF-8 BOM and line endings until the editor is changed. Downloads use the canonical output; clipboard and manually selected text may be subject to platform conversion.</p><p><a href="LICENSE-UNICODE.txt">Unicode data licence</a></p></div></details>
+    </main>
+    <footer class="site-footer"><span>© <span id="year">2026</span> safesploitOrg</span><span class="footer-version" id="app-version">v0.9.0-beta</span><span id="repository-link" class="repository-pending" title="Repository publication not verified">Source link pending</span></footer>
+  </div>
+</body>
+</html>

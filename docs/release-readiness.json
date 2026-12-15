@@ -1,0 +1,7 @@
+{
+  "version": "0.9.0-beta",
+  "productionReady": false,
+  "browserVerified": false,
+  "ownerApprovalRecorded": false,
+  "reason": "Source-only beta; browser navigation blocked by local administrator policy, remote CI and repository identity not verified."
+}

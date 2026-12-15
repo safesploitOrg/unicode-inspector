@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB" data-theme="system" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy and scope | Unicode Inspector</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/init-theme.js"></script>
+  <script type="module" src="assets/js/privacy.js"></script>
+</head>
+<body><div class="shell reading-shell"><header class="site-header"><div class="brand"><img src="favicon.svg" alt="" width="44" height="44"><div><h1>Privacy &amp; scope</h1><p>Unicode Inspector</p></div></div><a class="button" href="index.html">Back to inspector</a></header>
+<main class="panel prose"><h2>What the application processes</h2><p>The application is designed to inspect and transform text in the browser. It has no application backend, authentication, analytics, history or external processing API. The input and results are held in the page's memory. Clearing the page does not promise secure memory erasure.</p>
+<h2>What is stored</h2><p>Only the selected appearance and density are stored under the namespaced preference key. Browser/session recovery, extensions, operating-system clipboard history and downloads are outside application control. Clipboard copy and file downloads occur only on user action. Reports omit original/output text and filenames, but contain code-point locations and counts which may themselves be sensitive.</p>
+<h2>Hosting and network</h2><p>When hosted on GitHub Pages, the browser requests the site's static assets from the host. The host may log normal request metadata, including IP address and browser details. The application has no text submission endpoint. Its meta Content Security Policy restricts connection APIs and external resources but is not a complete sandbox or a guarantee against compromised hosting, extensions, other same-origin pages or browsers. GitHub Pages does not provide arbitrary response-header configuration; framing protection through <code>frame-ancestors</code> would require an appropriate HTTP header.</p>
+<h2>Limits and accuracy</h2><p>Targeted Unicode classification is not complete visual spoofing, malware or AI detection. No rule is selected by default. Removing or replacing Unicode may change legitimate language, formatting, identifiers, line endings or emoji. Inspect the original and review the changes before using output.</p><p>File imports accept valid UTF-8 only, preserve a BOM and original line endings until editing, and are bounded to 400,000 bytes and 100,000 UTF-16 code units. Paste and editing use browser textarea semantics, which normalise CR/CRLF. The application does not guarantee byte-preserving clipboard operations.</p>
+<h2>Release status</h2><p>This is a beta source distribution. Review the repository's verification and release documents before publishing or processing sensitive material. The browser's trust boundary and hosting deployment require independent validation.</p></main>
+<footer class="site-footer"><span>© <span id="year">2026</span> safesploitOrg</span><span class="footer-version">v0.9.0-beta</span><span id="repository-link" class="repository-pending">Source link pending</span></footer></div></body></html>

@@ -1,0 +1,34 @@
+# INTENTIONALLY DISABLED for v0.9.0-beta. GitHub does not load this extension.
+# Restore .yml only after owner review, dependency audit, and browser environment validation.
+name: Browser verification
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      BROWSER_ENGINE: ${{ matrix.engine }}
+      REQUIRE_AXE: '1'
+      AXE_SCRIPT: .ci-tools/axe.min.js
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify checkout identity
+        run: python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$GITHUB_SHA"
+      - name: Install audited browser-only tooling in isolation
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --requirement requirements-browser.txt
+          .venv/bin/python -m playwright install --with-deps "$BROWSER_ENGINE"
+      - name: Browser suite
+        run: .venv/bin/python -m unittest discover -s tests/browser -p 'test_*.py' -v
