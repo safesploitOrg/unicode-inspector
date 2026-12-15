@@ -1,5 +1,5 @@
 # Optional manual browser test tooling only; not used by the application or automatic CI.
 playwright==1.57.0
-pyee==13.0.1
+pyee==16.1.0
 greenlet==3.5.1
 typing_extensions==4.16.0
