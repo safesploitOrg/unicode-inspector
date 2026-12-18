@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
       - name: Verify checkout identity
         run: python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$GITHUB_SHA"
-      - uses: github/codeql-action/init@5595ccaf912efad79be6eef63a5619ff05969be3 # v4.37.6
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           languages: javascript-typescript, python
           build-mode: none
