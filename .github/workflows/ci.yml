@@ -53,7 +53,7 @@ jobs:
       - name: Enforce findings policy (not report-only)
         run: python3 scripts/sarif_gate.py codeql-results
   package:
-    name: Verify beta public artefact (no deployment)
+    name: Verify beta public artefact
     needs: [quality, codeql]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -69,6 +69,34 @@ jobs:
           python3 scripts/package_public.py --verify
       - name: Explicit beta limitations
         run: |
-          echo 'Playwright automatic CI disabled by owner request for source-only beta.'
+          echo 'Playwright automatic CI disabled by owner request for public beta.'
           echo 'Gitleaks automatic CI disabled by repository owner decision (BETA-SECRET-001).'
-          echo 'No public deployment or release approval is granted by this workflow.'
+          echo 'Public beta only; production readiness and browser verification remain false.'
+      - name: Upload verified beta Pages artefact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'safesploitOrg/unicode-inspector'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: dist/site
+  deploy-beta:
+    name: Deploy public beta to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'safesploitOrg/unicode-inspector'
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Verify current main revision before deployment
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "${GITHUB_REPOSITORY,,}" = safesploitorg/unicode-inspector
+          remote_record="$(git ls-remote --exit-code https://github.com/safesploitOrg/unicode-inspector.git refs/heads/main)"
+          test "$remote_record" = "$GITHUB_SHA"$'\trefs/heads/main'
+      - name: Deploy verified artefact from this run
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

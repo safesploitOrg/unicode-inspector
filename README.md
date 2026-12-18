@@ -39,6 +39,10 @@ npm run verify:artifact
 
 `npm run check` runs static/structural checks, deterministic Unicode data verification, Node unit/integration/security tests, and Python tests for release tooling. The build creates `dist/site/` and `dist/site-manifest.json` outside the source/publish boundary. Only the validated site is intended for hosting.
 
+## Public beta hosting
+
+Expected URL: https://safesploitorg.github.io/unicode-inspector/. Main pushes trigger CI-gated beta deployment when GitHub Pages is configured for GitHub Actions. Browser and secret scanning limitations remain; use synthetic data until verified. This is not a production release.
+
 ## Browser tests and CI status
 
 Automatic Playwright CI is **intentionally disabled** at the owner's request for the beta source archive. `.github/workflows/playwright.yml.disabled` retains the full browser matrix; `.github/workflows/pages-release.yml` is enabled for manual production release dispatch only; it retains all existing release gates and does not deploy the beta. The standalone Playwright workflow remains inactive. The active `.github/workflows/ci.yml` runs non-browser checks, blocking CodeQL and artefact verification. Automatic Gitleaks scanning is disabled by the project owner's repository-specific decision on 2026-12-18 (see `docs/EXCEPTIONS.md`). The application requires no runtime credentials; never commit secrets. The revised beta CI passed in run 50242784018 on commit 894c5c1. The manually enabled production release workflow has not been dispatched or verified.

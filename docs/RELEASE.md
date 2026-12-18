@@ -4,6 +4,10 @@
 
 The owner authorised activation of `.github/workflows/pages-release.yml` on 2026-12-18. It is available for manual dispatch only; this is not authorisation to dispatch, approve or publish a release. `docs/release-readiness.json` remains deliberately false and the beta cannot be promoted. Use the loopback preview for synthetic data only. Automatic beta CI (`ci.yml`) checks non-browser quality/security and verifies the public package; run 50242784018 passed on commit 894c5c1.
 
+## Public beta deployment
+
+Owner authorised public beta deployment on 2026-12-18 (BETA-PAGES-001). On pushes to main, beta CI runs quality and CodeQL, packages and verifies dist/site, uploads the exact Pages artefact and deploys it after checking current main freshness. Configure Settings > Pages > Source > GitHub Actions. Browser and Gitleaks remain deferred for beta only. Production workflow remains separate and gated. Verify hosted result and smoke-test with synthetic data before relying on the site.
+
 ## Required before any production publication
 
 1. Owner establishes repository `safesploitOrg/unicode-inspector`, verifies exact identity/public visibility, reviews proposed MIT licence, third-party notices and SFW reference redistribution/adoption. Set `REPOSITORY.verified` in `public/assets/js/branding.js` only after confirmation. Establish private vulnerability reporting and correct CODEOWNERS; enable branch/ruleset and workflow reviews.
