@@ -2,6 +2,8 @@
 
 ## Unreleased — 2026-12-18
 
+- Activate the Pages production release workflow for manual dispatch at owner request. All existing release gates remain intact; no dispatch, deployment or production-readiness change. Automatic Playwright and Gitleaks remain disabled in beta CI.
+
 - Disable automatic Gitleaks in beta CI at the repository owner's request; packaging now depends on quality and CodeQL only. Retain the scanner and inactive release template for later review. Record residual accidental-secret exposure risk in BETA-SECRET-001; prior scanner findings remain unconfirmed.
 
 ## 0.9.0-beta — 2026-12-14 (source distribution, not published)

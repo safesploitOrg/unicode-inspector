@@ -1,4 +1,4 @@
-# INTENTIONALLY DISABLED. Future owner-reviewed release workflow, not a beta deployment.
+# Manual owner-reviewed production release workflow. Activation is not release approval; beta remains blocked.
 name: Gated Pages release
 on:
   workflow_dispatch:
