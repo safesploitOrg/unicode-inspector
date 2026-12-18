@@ -4,6 +4,10 @@
 
 A browser-only Unicode inspection and controlled sanitisation utility proposed for `safesploitOrg/unicode-inspector`. This is the **v0.9.0-beta source distribution**; it is not a verified production release.
 
+## Sample text
+
+See [SAMPLE.md](SAMPLE.md) for copyable examples containing actual invisible Unicode characters and expected code points.
+
 ## Features
 
 - Detect targeted invisible formatting, unusual spaces, directional controls, joiners, variation selectors, unexpected controls, unusual line separators, unpaired surrogates and noncharacters using pinned Unicode 16.0.0 data.
