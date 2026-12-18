@@ -23,7 +23,7 @@ Status notation: **Implemented** means source exists and is not equivalent to PA
 - [x] SEC-006 Provide keyboard/responsive/accessibility test scenarios and manual checklist; actual AT/zoom/axe NOT RUN.
 - [x] SEC-007 Implement appearance/preferences/footer logic; repository link verification remains pending.
 - [x] SEC-008 Create UI acceptance/evidence matrix; unresolved checks retained.
-- [x] SEC-009 Configure Gitleaks and CodeQL blocking gates; hosted scanner execution NOT RUN.
+- [x] SEC-009 Configure CodeQL blocking gate; historical hosted run passed. Gitleaks was configured and historically failed, then disabled in active beta CI at owner request (BETA-SECRET-001); reassess before release.
 - [x] SEC-010 Implement public manifest and exact checkout tests, inactive gated release workflow; actual hosted gate and deployment isolation NOT RUN.
 
 ### Release-blocking backlog

@@ -30,19 +30,6 @@ jobs:
       - name: Audit npm dependency boundary
         run: |
           node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package-lock.json")); if (Object.keys(p.packages).length!==1) throw Error("New dependencies require review and audit");'
-  secrets:
-    name: Secret scanning
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Verify checkout identity
-        run: python3 scripts/verify_revision.py --repository "$GITHUB_REPOSITORY" --expected "$GITHUB_SHA"
-      - name: Gitleaks (verified binary; fail on finding or scanner error)
-        run: bash scripts/ci-gitleaks.sh
   codeql:
     name: CodeQL blocking SAST
     runs-on: ubuntu-24.04
@@ -67,7 +54,7 @@ jobs:
         run: python3 scripts/sarif_gate.py codeql-results
   package:
     name: Verify beta public artefact (no deployment)
-    needs: [quality, secrets, codeql]
+    needs: [quality, codeql]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -83,4 +70,5 @@ jobs:
       - name: Explicit beta limitations
         run: |
           echo 'Playwright automatic CI disabled by owner request for source-only beta.'
+          echo 'Gitleaks automatic CI disabled by repository owner decision (BETA-SECRET-001).'
           echo 'No public deployment or release approval is granted by this workflow.'

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-12-18
+
+- Disable automatic Gitleaks in beta CI at the repository owner's request; packaging now depends on quality and CodeQL only. Retain the scanner and inactive release template for later review. Record residual accidental-secret exposure risk in BETA-SECRET-001; prior scanner findings remain unconfirmed.
+
 ## 0.9.0-beta — 2026-12-14 (source distribution, not published)
 
 Combined implementation of foundation, inspection, sanitisation, usability and hardening milestones. Added browser-only workspace, pinned Unicode 16.0.0 targeted data, inspection/positions, opt-in rules/overrides, preview, report and UTF-8 file I/O, themes and local presentation settings, privacy documentation, restrictive CSP, bounded rendering, non-browser regression tests, Git identity and public manifest checks, CI security gate configuration and optional browser tests.

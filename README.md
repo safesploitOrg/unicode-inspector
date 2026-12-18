@@ -41,7 +41,7 @@ npm run verify:artifact
 
 ## Browser tests and CI status
 
-Automatic Playwright CI is **intentionally disabled** at the owner's request for the beta source archive. `.github/workflows/playwright.yml.disabled` retains the full browser matrix; `.github/workflows/pages-release.yml.disabled` is an inactive future release workflow. They are not executable GitHub Actions workflows in this distribution. The only active workflow is `.github/workflows/ci.yml` for non-browser checks, Gitleaks, CodeQL and artefact verification. Hosted execution is unverified.
+Automatic Playwright CI is **intentionally disabled** at the owner's request for the beta source archive. `.github/workflows/playwright.yml.disabled` retains the full browser matrix; `.github/workflows/pages-release.yml.disabled` is an inactive future release workflow. They are not executable GitHub Actions workflows in this distribution. The active `.github/workflows/ci.yml` runs non-browser checks, blocking CodeQL and artefact verification. Automatic Gitleaks scanning is disabled by the project owner's repository-specific decision on 2026-12-18 (see `docs/EXCEPTIONS.md`). The application requires no runtime credentials; never commit secrets. Hosted execution of the revised workflow remains to be verified.
 
 Playwright may be run locally after auditing its optional pinned dependencies:
 
